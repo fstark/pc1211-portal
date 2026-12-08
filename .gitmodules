@@ -4,3 +4,6 @@
 [submodule "ext/portal"]
 	path = ext/portal
 	url = https://github.com/fstark/portal.git
+[submodule "ext/retro-re"]
+	path = ext/retro-re
+	url = https://github.com/fstark/retro-re.git

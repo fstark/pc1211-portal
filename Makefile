@@ -9,10 +9,9 @@
 # whose built-in copy must be this repository's (fingerprint.py). The
 # Portal's boot ROM is required (ext/portal/roms): without it the Portal
 # tests would be skipped and the check would pass having tested nothing.
-# asl is built first, in ext/portal (its emulator/i8085/build-asl.sh).
+# asl is built first, if needed, by retro-re (ext/retro-re/asl/build.sh).
 
 PY ?= python3
-ASL = ext/portal/emulator/i8085/asl/bin/asl
 IMPL8085 = $(CURDIR)/impl8085.py
 export PORTAL_REQUIRE_ROM = 1
 
@@ -29,4 +28,4 @@ check: asl
 	$(PY) ext/pc1211/tools/links.py .
 
 asl:
-	@test -x $(ASL) || ext/portal/emulator/i8085/build-asl.sh
+	@ext/retro-re/asl/build.sh

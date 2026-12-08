@@ -19,7 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import paths                                # noqa: E402
-paths.use(paths.EMU, paths.PORTAL_DISKS,     # asl's wrapper; mkboot.py;
+paths.use(paths.ASM, paths.PORTAL_DISKS,     # asl's wrapper; mkboot.py;
           paths.PC1211_MACHINE)                # tape.py
 from asm import assemble                    # noqa: E402
 import mkboot                               # noqa: E402

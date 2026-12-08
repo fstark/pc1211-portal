@@ -3,8 +3,8 @@
     import paths                    (with this folder on sys.path)
 
 The one file naming places outside this repository: the dependencies
-are the submodules ext/pc1211 and ext/portal. PC1211_ROOT and
-PORTAL_ROOT, if set, say otherwise.
+are the submodules ext/pc1211, ext/portal and ext/retro-re.
+PC1211_ROOT, PORTAL_ROOT and RETRO_RE_ROOT, if set, say otherwise.
 """
 import os
 import sys
@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # The dependencies.
 PC1211 = os.environ.get('PC1211_ROOT') or os.path.join(ROOT, 'ext', 'pc1211')
 PORTAL = os.environ.get('PORTAL_ROOT') or os.path.join(ROOT, 'ext', 'portal')
+RETRO_RE = os.environ.get('RETRO_RE_ROOT') or os.path.join(ROOT, 'ext', 'retro-re')
 
 # This repository's parts.
 MATH = os.path.join(ROOT, 'math')               # the numeric core
@@ -31,8 +32,11 @@ ORACLES = [os.path.join(PC1211_BASIC, 'Oracle_Basic.md'),
            os.path.join(PC1211_MACHINE, 'Oracle_Machine.md'),
            os.path.join(PC1211_MATH, 'Oracle_Math.md')]
 
+# What they use from retro-re.
+ASM = os.path.join(RETRO_RE, 'py')              # asl's wrapper (asm.py)
+
 # What they use from portal.
-EMU = os.path.join(PORTAL, 'emulator', 'i8085')    # the 8085, asl's wrapper
+EMU = os.path.join(PORTAL, 'emulator', 'i8085')    # the 8085 (cpu.py)
 PORTAL_DISKS = os.path.join(PORTAL, 'disks')    # mkboot.py: a bootable disk
 PORTAL_EMULATOR = os.path.join(PORTAL, 'emulator')  # portal.py: the machine
 

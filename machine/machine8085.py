@@ -8,7 +8,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import paths                                # noqa: E402
-paths.use(paths.EMU, paths.PC1211_MACHINE)
+paths.use(paths.ASM, paths.EMU, paths.PC1211_MACHINE)
 
 from asm import assemble                    # noqa: E402
 from cpu import CPU                         # noqa: E402

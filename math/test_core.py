@@ -18,7 +18,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 import paths                                # noqa: E402
-paths.use(paths.PC1211_MATH, paths.EMU)
+paths.use(paths.PC1211_MATH, paths.ASM, paths.EMU)
 
 import reference as ref                     # noqa: E402
 from operands import (specials, random_number, operands, NINES,  # noqa: E402

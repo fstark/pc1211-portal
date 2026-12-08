@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, 'fingerprints.txt')
 sys.path.insert(0, HERE)
 import paths                                # noqa: E402
-paths.use(paths.EMU, paths.PORTAL_LAYER)
+paths.use(paths.ASM, paths.PORTAL_LAYER)
 
 from asm import assemble                    # noqa: E402
 import mkdisk                               # noqa: E402

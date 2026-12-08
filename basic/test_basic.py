@@ -22,7 +22,7 @@ import types
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import paths                                # noqa: E402
-paths.use(paths.EMU, paths.PC1211_BASIC)
+paths.use(paths.ASM, paths.EMU, paths.PC1211_BASIC)
 import side_by_side                         # noqa: E402
 
 from asm import assemble                    # noqa: E402

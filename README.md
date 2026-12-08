@@ -7,14 +7,16 @@ on the online Portal).
 
 It implements pc1211 (github.com/fstark/pc1211): the rules, the test
 lists measured on a real PC-1211, the Python reference it is checked
-against, the programs. The Portal, its emulator, the 8085 emulator and
-the assembler are portal's (github.com/fstark/portal). Both are git
+against, the programs. The Portal, its emulator and the 8085 emulator
+are portal's (github.com/fstark/portal); the assembler (asl) and its
+tools are retro-re's (github.com/fstark/retro-re). All three are git
 submodules, in ext/ (paths.py and paths.sh say so):
 
     git clone --recursive https://github.com/fstark/pc1211-portal.git
     cd pc1211-portal && make check
 
-`make check` builds the assembler in ext/portal first, then runs every
+`make check` builds the assembler first if needed (retro-re keeps it in
+~/.cache/retro-re, once per machine), then runs every
 test, checks the fingerprints of what it makes (fingerprint.py) and the
 links. The PC-1211 disk portal has built in must be this repository's:
 when it changes on purpose, `python3 fingerprint.py --update` and copy
