@@ -2,9 +2,9 @@
 """The 8085 basic layer (basic.asm) against pc1211's reference
 (basic/reference.py).
 
-    python3 pc1211-portal/basic/test_basic.py          corpora, then the side-by-side run
-    python3 pc1211-portal/basic/test_basic.py -v       also list every matching reading
-    python3 pc1211-portal/basic/test_basic.py --strict an entry not yet replayed fails too
+    python3 basic/test_basic.py          corpora, then the side-by-side run
+    python3 basic/test_basic.py -v       also list every matching reading
+    python3 basic/test_basic.py --strict an entry not yet replayed fails too
 
 Emu is the 8085 build behind reference.Basic's interface (enter, command,
 new, load_program, keys, budget, mode, plen, ram, out_of_time). pc1211's

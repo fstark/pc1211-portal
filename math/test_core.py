@@ -2,8 +2,8 @@
 """The 8085 numeric core (core.asm) against pc1211's reference
 (math/reference.py).
 
-    python3 pc1211-portal/math/test_core.py           all tests
-    python3 pc1211-portal/math/test_core.py -v        with names
+    python3 math/test_core.py           all tests
+    python3 math/test_core.py -v        with names
 
 The core is assembled with asl and run in portal's 8085 emulator
 (emulator/i8085/). Each routine is called on many operands, special and random,

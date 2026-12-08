@@ -118,7 +118,7 @@ Measured worst cases so far: about 60000 T-states for FMUL (30 ms) and
 
 FDISP writes the exponent marker as a plain `E` and a positive exponent
 with a space in the sign position (`1.E 10`), as the corpus records it;
-the Portal's display maps `E` to its own character (pc1211-portal/Plan.md).
+the Portal's display maps `E` to its own character (Plan.md).
 
 ## Function toolkit
 
@@ -178,7 +178,7 @@ k0 from 0 to 20 and a few far levels). Not optimised: ENGINE takes up to
 about 245000 T-states (120 ms), mostly copying and comparing windows
 through the general helpers.
 
-python3 pc1211-portal/math/test_core.py also replays math/Oracle_Math.md with every
+python3 math/test_core.py also replays math/Oracle_Math.md with every
 numeric routine running on the 8085: the four operations, rounding,
 display, USING, compare, INT, SGN, number to integer, and all the
 functions (√, ^, EXP, LN, LOG, SIN, COS, TAN, ASN, ACS, ATN, DEG, DMS,

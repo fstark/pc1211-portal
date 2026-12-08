@@ -5,7 +5,7 @@
 # and compares. portal's disks/write.sh does the writing; its README,
 # "Real disks", says how to set it all up (GW, DRIVE).
 #
-#   pc1211-portal/portal/write.sh [IMAGE]
+#   portal/write.sh [IMAGE]
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)

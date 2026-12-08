@@ -2,7 +2,7 @@
 """A Portal disk that boots the PC-1211 (pc1211.asm), or another program
 of this repository, with the tape's files on it.
 
-    python3 pc1211-portal/portal/mkdisk.py OUT.img [SOURCE.asm]
+    python3 portal/mkdisk.py OUT.img [SOURCE.asm]
 
 SOURCE: a program with an ENTRY, such as fdtest.asm; default pc1211.asm,
 with the demo programs: those of pc1211's basic/programs tagged

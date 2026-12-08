@@ -2,7 +2,7 @@
 """Type at the 8085 basic in a shell (the emulator, not the Python
 reference).
 
-    python3 pc1211-portal/basic/repl.py [file.bas ...]
+    python3 basic/repl.py [file.bas ...]
 
 Two modes, as on the machine: `:pro` and `:run` switch (the prompt shows
 which). In RUN mode a line runs: RUN, LIST, MEM, NEW, CLEAR, DEGREE, an

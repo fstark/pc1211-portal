@@ -1,0 +1,6 @@
+[submodule "ext/pc1211"]
+	path = ext/pc1211
+	url = https://github.com/fstark/pc1211.git
+[submodule "ext/portal"]
+	path = ext/portal
+	url = https://github.com/fstark/portal.git

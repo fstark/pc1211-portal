@@ -1,7 +1,7 @@
 """The 8085 version as an implementation for pc1211's tools and tests
 (pc1211's basic/impl.py):
 
-    PC1211_IMPL=pc1211-portal/impl8085.py python3 machine/test_machine.py
+    PC1211_IMPL=$PWD/impl8085.py python3 ext/pc1211/machine/test_machine.py
 """
 import os
 import sys

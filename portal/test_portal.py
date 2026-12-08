@@ -1,7 +1,7 @@
 """The PC-1211 on the Portal: its disk booted by portal's emulator, the
 keys, the cursors, the help, the tape's files on the floppy.
 
-Run: python3 pc1211-portal/portal/test_portal.py
+Run: python3 portal/test_portal.py
 
 Needs the Portal's boot ROM (PORTAL_ROM, or the portal repository next
 to pc1211): without it the tests are skipped, unless PORTAL_REQUIRE_ROM

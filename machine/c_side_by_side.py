@@ -3,7 +3,7 @@
 (machine.asm), key by key: the only other machine layer there is
 (c/Design.md section 7).
 
-    python3 pc1211-portal/machine/c_side_by_side.py [sessions [seed]]
+    python3 machine/c_side_by_side.py [sessions [seed]]
 
 Random sessions of key scripts, typed into both: lines, editing keys,
 the modes, programs entered, listed, recalled and run (PRINT, PAUSE and

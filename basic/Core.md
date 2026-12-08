@@ -68,7 +68,7 @@ floppy into RAM (Plan.md).
 
 ## Tests
 
-`python3 pc1211-portal/basic/test_basic.py` runs four checks:
+`python3 basic/test_basic.py` runs four checks:
 
 1. The replay of the three corpora (reference.replay) with the 8085
    build in place of the reference. Every reading matches.
