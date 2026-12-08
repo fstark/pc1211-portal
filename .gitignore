@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.o
+*.dylib
+*.so
+# disks built by portal/mkdisk.py
+*.img
