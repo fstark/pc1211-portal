@@ -88,6 +88,7 @@ FHDR    equ     MRAM + 80h              ; a file's header: kind, 7 codes
 MOP     equ     MRAM + 88h              ; the tape operation (TP_...)
 MCELL   equ     MRAM + 8Ah              ; word: its first memory
 MLEN    equ     MRAM + 8Ch              ; word: a file's length
+PRKEY   equ     MRAM + 8Eh              ; a key that stopped a PRINT, or 0
 FK_PROG equ     80h                     ; file kinds: the tape's program
 FK_RES  equ     81h                     ; and data identifiers (Tape.md);
 FK_DATA equ     8Fh                     ; reserve programs, ours
@@ -104,12 +105,21 @@ MSTART:
         sta     MMODE
         xra     a
         sta     SHIFTF
+        sta     PRKEY
 m_reset:
         call    clr_edit
         call    show_prompt
 m_loop:
-        call    getkey
-        mov     b,a                     ; a key that may repeat when held
+        lda     PRKEY                   ; a key that stopped a PRINT first
+        ora     a
+        jz      ml0
+        mov     b,a
+        xra     a
+        sta     PRKEY
+        mov     a,b
+        jmp     ml00
+ml0:    call    getkey
+ml00:   mov     b,a                     ; a key that may repeat when held
         lda     SHIFTF
         ora     a
         mov     a,b
@@ -1565,7 +1575,9 @@ d_list: call    keep_dbuf               ; one line; ↑ ↓ for the others
         ret
 
 ; PRINT: shown until ENTER; ON breaks; in DEF mode a reservable key
-; jumps to its label (Machine.md section 6).
+; jumps to its label; any other key stops the run there, nothing more
+; shown (CONT goes on after the PRINT), and is the main loop's next key
+; (Machine.md section 6).
 d_print:
         lda     DBG                     ; DEBUG: a PRINT stops the run, its
         ora     a                       ; display shown (manual p.37)
@@ -1602,20 +1614,31 @@ dpr1b:
 dpr2:   mov     b,a
         lda     SHIFTF
         ora     a
-        jz      dpr1
+        jz      dpr_key
+        lda     MMODE
+        cpi     M_DEF
+        jnz     dpr_key
+        push    b
+        mov     a,b
+        call    shifted
+        pop     b
+        jnc     dpr_key                 ; not reservable: typed, shifted
+        mov     c,a
         xra     a
         sta     SHIFTF
         push    b                       ; (annu, under reshow, uses B)
         call    reshow
         pop     b
-        lda     MMODE
-        cpi     M_DEF
-        jnz     dpr1
-        mov     a,b
-        call    shifted
-        jnc     dpr1
+        mov     a,c
         stc                             ; A = the label
         ret
+dpr_key:                                ; the PRINT kept as what basic
+        mov     a,b                     ; showed: no BREAK AT
+        sta     PRKEY
+        call    keep_dbuf
+        mvi     a,DS_SHOWN
+        sta     DSTATE
+        jmp     dpr_brk
 dpr_go: ora     a
         ret
 dpr_brk:
