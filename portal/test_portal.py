@@ -72,6 +72,18 @@ class PC1211(unittest.TestCase):
             p.run_ms(7)
             seen.add(p.display()[1])
         self.assertEqual(seen, {'*', 'O', '2'})   # O and * flipped, then the 2
+        p.type('\x7b', 60)                     # INS: the frame, steady
+        seen = set()
+        for _ in range(150):
+            p.run_ms(7)
+            seen.add(p.display()[1])
+        self.assertEqual(seen, {'_', '^'})       # flipped, never blank
+        p.type('\x1b12', 60)                   # the underscore, steady
+        seen = set()
+        for _ in range(150):
+            p.run_ms(7)
+            seen.add(p.display()[2])
+        self.assertEqual(seen, {'_'})
         p.type('\x1d', 60)                     # Ctrl+H: the help
         self.assertTrue(p.display().startswith('HELP. '), p.display())
         p.type('\x1b', 60)                     # Esc: the cells back

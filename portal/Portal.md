@@ -59,15 +59,16 @@ at C000H, the stack below F000H) with the Portal as its hardware layer
 * HSHOW: the 24 cells in columns 0-23; then `S` for SHFT, the mode
   (`DEF RUN PRO RSV`) and the angle (`DEG RAD GRA`): `SRUN DEG`. The
   DL1416T has no π, √ or ¥: `[`, `]`, `\`. **choice**
-* The cursor blinks from HKEY's polling, half a second on, half off.
+* The block cursor blinks from HKEY's polling, half a second on, half
+  off; the underscore and the insertion frame do not (the real PC-1211).
   The DL1416T has no cursor the Portal can use, so it is made of
   characters flipped every tick (10 ms), which the eye sees as one
   (chosen on the real display with portal's probe.asm): the block is `O` and `*`
   (the 8 outer segments and the 8 inner: all 16 lit, as the chip's own
   cursor), half a second with the character under it; the insertion
   frame `_` and `^` (the bottom bar under the caret, which the DL1416T
-  draws low), steady on the frames, blinking with a blank at the
-  cursor; the underscore `_`. Every 4 ticks shows flicker. **choice**
+  draws low), at the cursor as on the other frames; the underscore `_`.
+  Every 4 ticks shows flicker. **choice**
 * HTIME: 10 ms a tick of IR7 (the 8253 set as Prologue sets it: portal's
   docs/ports.md).
 * HHELD: port 10H bit 1 (clear while a key is down); HBEEP: nothing

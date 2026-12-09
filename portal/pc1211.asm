@@ -292,10 +292,11 @@ pt_cell:   push    h
 pt_cl1:    out     P_DISP                  ; the port is set above
         ret
 
-; The blink, when waiting for a key: about half a second on, half off,
-; from the last HSHOW on. On, the phase's bit 0 is the tick's parity: the
-; block and the insertion cursors flip between two characters every
-; tick (10 ms), which the eye sees as one (Portal.md section 2).
+; The blink, when waiting for a key: the block about half a second on,
+; half off, from the last HSHOW on; the underscore and the insertion frame
+; always on (the real PC-1211). On, the phase's bit 0 is the tick's
+; parity: the block and the insertion cursors flip between two characters
+; every tick (10 ms), which the eye sees as one (Portal.md section 2).
 pt_blink:  push    psw
         push    d
         lhld    pt_BASE
@@ -307,6 +308,13 @@ pt_blink:  push    psw
         sbb     d                       ; the high byte of pt_MS - pt_BASE
         ani     02h                     ; 512 ms
         xri     02h                     ; 2 on, 0 off
+        mov     e,a
+        lda     pt_CURK                 ; only the block blinks: the
+        dcr     a                       ; underscore and the insertion
+        mvi     a,02h                   ; frame stay on
+        jnz     pt_bl3
+        mov     a,e
+pt_bl3:    ora     a
         jz      pt_bl2
         mov     e,a
         lda     pt_MS                   ; 10 a tick: bit 1 the parity
@@ -330,7 +338,7 @@ pt_bl1:    lda     pt_MS                   ; the frames, at each tick
 
 ; The insertion frames but the cursor's, _ and ^ as parity A (stored at
 ; HL). In pt_DBUF a frame is pt_FRMK, a code the DL1416T shows blank: so
-; it is between ticks, and the cursor's frame blinks with a blank.
+; it is between ticks. The cursor's frame pt_curs draws, as these.
 pt_frames: mov     m,a
         push    b
         lxi     h,pt_DBUF
